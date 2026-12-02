@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="hello_uart" location="D:/github/AMBA-AXI-study/CH4_AXI_UART/vitis_workspace/hello_uart" platform="D:/github/AMBA-AXI-study/CH4_AXI_UART/vitis_workspace/uart_design_1_wrapper/export/uart_design_1_wrapper/uart_design_1_wrapper.xpfm" platformUID="xilinx:basys3::0.0(custom)" systemProject="hello_uart_system" sysConfig="uart_design_1_wrapper" runtime="cpp" cpu="standalone_microblaze_0" cpuInstance="microblaze_0" os="standalone" mssSignature="e13ff09e92babb731bbd80698a07974a">
+  <configuration name="Debug" id="xilinx.gnu.mb.exe.debug.1171926200">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.mb.exe.release.1637056132" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>

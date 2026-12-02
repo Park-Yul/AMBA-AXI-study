@@ -11,6 +11,6 @@
 *.xdc
 
 #etc
-*.srcs/
-vitis_workspace/
-vitis_workspace_2/
+# *.srcs/
+# vitis_workspace/
+# vitis_workspace_2/

@@ -1,0 +1,6 @@
+/*gpio_design_16led_4btn_wrapper*/
+the_ROM_image:
+{
+   <bitstream> 
+   <elf> 
+}

@@ -1,0 +1,32 @@
+timestamp=[2026-11-20 16:10:41], mode=WORKBENCH_START, duration=0:00:05.125, duration_ms=5125, data={}
+timestamp=[2026-11-20 16:10:42], mode=WORKBENCH_UI_INIT, duration=0:00:00.371, duration_ms=371, data={editors_count=0, platform_editors_count=0, projects_count=0, platform_projects_count=0, active_platform_editor=false, projects=}
+timestamp=[2026-11-20 16:10:44], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:02.291, duration_ms=2291, data={}
+timestamp=[2026-11-20 16:11:40], mode=WORKBENCH_START, duration=0:00:03.982, duration_ms=3982, data={}
+timestamp=[2026-11-20 16:11:40], mode=WORKBENCH_UI_INIT, duration=0:00:00.491, duration_ms=491, data={editors_count=0, platform_editors_count=0, projects_count=1, platform_projects_count=0, active_platform_editor=false, projects=RemoteSystemsTempFiles}
+timestamp=[2026-11-20 16:11:43], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:02.187, duration_ms=2187, data={}
+timestamp=[2026-11-20 16:12:05], mode=APP_CREATION, duration=0:00:05.024, duration_ms=5024, data={name=led_btn, project_type=sdk, os=standalone, processor=microblaze, runtime=cpp, platform=gpio_design_16led_4btn_wrapper, application_type=application}
+timestamp=[2026-11-20 16:12:59], mode=PLATFORM_GENERATION, duration=0:00:04.498, duration_ms=4498, data={name=gpio_design_16led_4btn_wrapper}
+timestamp=[2026-11-20 16:13:00], mode=BUILD, duration=0:00:00.366, duration_ms=366, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 16:13:06], mode=BUILD, duration=0:00:00.737, duration_ms=737, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 16:13:28], mode=BUILD, duration=0:00:00.784, duration_ms=784, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:34:26], mode=BUILD, duration=0:00:01.566, duration_ms=1566, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:38:03], mode=BUILD, duration=0:00:00.236, duration_ms=236, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:38:42], mode=BUILD, duration=0:00:00.902, duration_ms=902, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:38:50], mode=BUILD, duration=0:00:00.903, duration_ms=903, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:44:11], mode=BUILD, duration=0:00:00.724, duration_ms=724, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:47:33], mode=BUILD, duration=0:00:00.656, duration_ms=656, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:47:47], mode=BUILD, duration=0:00:02.914, duration_ms=2914, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:48:57], mode=BUILD, duration=0:00:00.717, duration_ms=717, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:55:06], mode=BUILD, duration=0:00:00.663, duration_ms=663, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:56:07], mode=BUILD, duration=0:00:00.721, duration_ms=721, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:56:25], mode=BUILD, duration=0:00:00.661, duration_ms=661, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 17:57:22], mode=BUILD, duration=0:00:00.654, duration_ms=654, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:00:47], mode=BUILD, duration=0:00:00.655, duration_ms=655, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:04:46], mode=BUILD, duration=0:00:00.659, duration_ms=659, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:08:32], mode=BUILD, duration=0:00:00.654, duration_ms=654, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:11:19], mode=BUILD, duration=0:00:00.716, duration_ms=716, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:19:00], mode=BUILD, duration=0:00:00.233, duration_ms=233, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:19:49], mode=BUILD, duration=0:00:00.715, duration_ms=715, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:21:09], mode=BUILD, duration=0:00:00.662, duration_ms=662, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:29:08], mode=BUILD, duration=0:00:00.653, duration_ms=653, data={name=led_btn, configuration=Debug, clean_build=false}
+timestamp=[2026-11-20 18:29:36], mode=BUILD, duration=0:00:00.652, duration_ms=652, data={name=led_btn, configuration=Debug, clean_build=false}
