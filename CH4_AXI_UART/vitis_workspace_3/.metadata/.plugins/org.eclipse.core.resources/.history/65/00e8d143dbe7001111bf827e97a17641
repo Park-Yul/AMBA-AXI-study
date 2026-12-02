@@ -1,0 +1,13 @@
+/*
+ * my_uart.h
+ *
+ *  Created on: 2026. 11. 24.
+ *      Author: kccistc
+ */
+
+#ifndef SRC_MY_UART_MY_UART_H_
+#define SRC_MY_UART_MY_UART_H_
+
+
+
+#endif /* SRC_MY_UART_MY_UART_H_ */
