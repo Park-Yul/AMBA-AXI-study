@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Tue Dec  8 14:27:41 2026
+| Date         : Tue Dec  8 14:41:48 2026
 | Host         : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 | Command      : report_timing_summary -max_paths 10 -file vga_top_timing_summary_routed.rpt -pb vga_top_timing_summary_routed.pb -rpx vga_top_timing_summary_routed.rpx -warn_on_violation
 | Design       : vga_top
@@ -128,7 +128,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-      6.886        0.000                      0                   43        0.143        0.000                      0                   43        4.500        0.000                       0                    24  
+      6.962        0.000                      0                   43        0.201        0.000                      0                   43        4.500        0.000                       0                    24  
 
 
 All user specified timing constraints are met.
@@ -151,7 +151,7 @@ sys_clk_pin  {0.000 5.000}      10.000          100.000
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-sys_clk_pin         6.886        0.000                      0                   43        0.143        0.000                      0                   43        4.500        0.000                       0                    24  
+sys_clk_pin         6.962        0.000                      0                   43        0.201        0.000                      0                   43        4.500        0.000                       0                    24  
 
 
 ------------------------------------------------------------------------------------------------
@@ -182,322 +182,27 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  sys_clk_pin
   To Clock:  sys_clk_pin
 
-Setup :            0  Failing Endpoints,  Worst Slack        6.886ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.143ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack        6.962ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.201ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack        4.500ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             6.886ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/CE
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.848ns  (logic 0.704ns (24.718%)  route 2.144ns (75.282%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.852ns = ( 14.852 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.274ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.484     7.999    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                     10.000    10.000 r  
-    W5                                                0.000    10.000 r  i_clk (IN)
-                         net (fo=0)                   0.000    10.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.511    14.852    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
-                         clock pessimism              0.274    15.126    
-                         clock uncertainty           -0.035    15.091    
-    SLICE_X1Y32          FDCE (Setup_fdce_C_CE)      -0.205    14.886    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]
-  -------------------------------------------------------------------
-                         required time                         14.886    
-                         arrival time                          -7.999    
-  -------------------------------------------------------------------
-                         slack                                  6.886    
-
-Slack (MET) :             6.886ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/CE
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.848ns  (logic 0.704ns (24.718%)  route 2.144ns (75.282%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.852ns = ( 14.852 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.274ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.484     7.999    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                     10.000    10.000 r  
-    W5                                                0.000    10.000 r  i_clk (IN)
-                         net (fo=0)                   0.000    10.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.511    14.852    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/C
-                         clock pessimism              0.274    15.126    
-                         clock uncertainty           -0.035    15.091    
-    SLICE_X1Y32          FDCE (Setup_fdce_C_CE)      -0.205    14.886    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]
-  -------------------------------------------------------------------
-                         required time                         14.886    
-                         arrival time                          -7.999    
-  -------------------------------------------------------------------
-                         slack                                  6.886    
-
-Slack (MET) :             6.886ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]/CE
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.848ns  (logic 0.704ns (24.718%)  route 2.144ns (75.282%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.852ns = ( 14.852 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.274ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.484     7.999    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                     10.000    10.000 r  
-    W5                                                0.000    10.000 r  i_clk (IN)
-                         net (fo=0)                   0.000    10.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.511    14.852    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]/C
-                         clock pessimism              0.274    15.126    
-                         clock uncertainty           -0.035    15.091    
-    SLICE_X1Y32          FDCE (Setup_fdce_C_CE)      -0.205    14.886    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]
-  -------------------------------------------------------------------
-                         required time                         14.886    
-                         arrival time                          -7.999    
-  -------------------------------------------------------------------
-                         slack                                  6.886    
-
-Slack (MET) :             6.886ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/CE
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.848ns  (logic 0.704ns (24.718%)  route 2.144ns (75.282%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.852ns = ( 14.852 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.274ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.484     7.999    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                     10.000    10.000 r  
-    W5                                                0.000    10.000 r  i_clk (IN)
-                         net (fo=0)                   0.000    10.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.511    14.852    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X1Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/C
-                         clock pessimism              0.274    15.126    
-                         clock uncertainty           -0.035    15.091    
-    SLICE_X1Y32          FDCE (Setup_fdce_C_CE)      -0.205    14.886    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]
-  -------------------------------------------------------------------
-                         required time                         14.886    
-                         arrival time                          -7.999    
-  -------------------------------------------------------------------
-                         slack                                  6.886    
-
-Slack (MET) :             6.886ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/CE
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.848ns  (logic 0.704ns (24.718%)  route 2.144ns (75.282%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.025ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.852ns = ( 14.852 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.274ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.484     7.999    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X0Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                     10.000    10.000 r  
-    W5                                                0.000    10.000 r  i_clk (IN)
-                         net (fo=0)                   0.000    10.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.511    14.852    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/C
-                         clock pessimism              0.274    15.126    
-                         clock uncertainty           -0.035    15.091    
-    SLICE_X0Y32          FDCE (Setup_fdce_C_CE)      -0.205    14.886    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]
-  -------------------------------------------------------------------
-                         required time                         14.886    
-                         arrival time                          -7.999    
-  -------------------------------------------------------------------
-                         slack                                  6.886    
-
-Slack (MET) :             7.028ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+Slack (MET) :             6.962ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/CE
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.707ns  (logic 0.704ns (26.004%)  route 2.003ns (73.996%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.024ns (DCD - SCD + CPR)
+  Data Path Delay:        2.812ns  (logic 0.704ns (25.033%)  route 2.108ns (74.967%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.148ns
     Clock Pessimism Removal (CPR):    0.274ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -514,16 +219,16 @@ Slack (MET) :             7.028ns  (required time - arrival time)
     W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           1.967     3.425    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.344     7.859    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/CE
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.542     7.961    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/CE
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -534,29 +239,29 @@ Slack (MET) :             7.028ns  (required time - arrival time)
                          net (fo=1, routed)           1.862    13.250    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/C
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/C
                          clock pessimism              0.274    15.127    
                          clock uncertainty           -0.035    15.092    
-    SLICE_X0Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]
+    SLICE_X2Y33          FDCE (Setup_fdce_C_CE)      -0.169    14.923    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]
   -------------------------------------------------------------------
-                         required time                         14.887    
-                         arrival time                          -7.859    
+                         required time                         14.923    
+                         arrival time                          -7.961    
   -------------------------------------------------------------------
-                         slack                                  7.028    
+                         slack                                  6.962    
 
-Slack (MET) :             7.028ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+Slack (MET) :             6.962ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]/CE
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.707ns  (logic 0.704ns (26.004%)  route 2.003ns (73.996%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.024ns (DCD - SCD + CPR)
+  Data Path Delay:        2.812ns  (logic 0.704ns (25.033%)  route 2.108ns (74.967%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.148ns
     Clock Pessimism Removal (CPR):    0.274ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -573,75 +278,16 @@ Slack (MET) :             7.028ns  (required time - arrival time)
     W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           1.967     3.425    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.344     7.859    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                     10.000    10.000 r  
-    W5                                                0.000    10.000 r  i_clk (IN)
-                         net (fo=0)                   0.000    10.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]/C
-                         clock pessimism              0.274    15.127    
-                         clock uncertainty           -0.035    15.092    
-    SLICE_X0Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]
-  -------------------------------------------------------------------
-                         required time                         14.887    
-                         arrival time                          -7.859    
-  -------------------------------------------------------------------
-                         slack                                  7.028    
-
-Slack (MET) :             7.028ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/CE
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.707ns  (logic 0.704ns (26.004%)  route 2.003ns (73.996%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.024ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.274ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.344     7.859    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/CE
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.542     7.961    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]/CE
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -652,29 +298,29 @@ Slack (MET) :             7.028ns  (required time - arrival time)
                          net (fo=1, routed)           1.862    13.250    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/C
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]/C
                          clock pessimism              0.274    15.127    
                          clock uncertainty           -0.035    15.092    
-    SLICE_X0Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]
+    SLICE_X2Y33          FDCE (Setup_fdce_C_CE)      -0.169    14.923    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]
   -------------------------------------------------------------------
-                         required time                         14.887    
-                         arrival time                          -7.859    
+                         required time                         14.923    
+                         arrival time                          -7.961    
   -------------------------------------------------------------------
-                         slack                                  7.028    
+                         slack                                  6.962    
 
-Slack (MET) :             7.028ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+Slack (MET) :             6.962ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/CE
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.707ns  (logic 0.704ns (26.004%)  route 2.003ns (73.996%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.024ns (DCD - SCD + CPR)
+  Data Path Delay:        2.812ns  (logic 0.704ns (25.033%)  route 2.108ns (74.967%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.148ns
     Clock Pessimism Removal (CPR):    0.274ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -691,16 +337,16 @@ Slack (MET) :             7.028ns  (required time - arrival time)
     W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           1.967     3.425    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.344     7.859    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/CE
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.542     7.961    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/CE
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -711,29 +357,29 @@ Slack (MET) :             7.028ns  (required time - arrival time)
                          net (fo=1, routed)           1.862    13.250    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/C
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/C
                          clock pessimism              0.274    15.127    
                          clock uncertainty           -0.035    15.092    
-    SLICE_X0Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]
+    SLICE_X2Y33          FDCE (Setup_fdce_C_CE)      -0.169    14.923    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]
   -------------------------------------------------------------------
-                         required time                         14.887    
-                         arrival time                          -7.859    
+                         required time                         14.923    
+                         arrival time                          -7.961    
   -------------------------------------------------------------------
-                         slack                                  7.028    
+                         slack                                  6.962    
 
-Slack (MET) :             7.028ns  (required time - arrival time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+Slack (MET) :             6.962ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/CE
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        2.707ns  (logic 0.704ns (26.004%)  route 2.003ns (73.996%))
-  Logic Levels:           2  (LUT4=1 LUT5=1)
-  Clock Path Skew:        -0.024ns (DCD - SCD + CPR)
+  Data Path Delay:        2.812ns  (logic 0.704ns (25.033%)  route 2.108ns (74.967%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.148ns
     Clock Pessimism Removal (CPR):    0.274ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -750,16 +396,16 @@ Slack (MET) :             7.028ns  (required time - arrival time)
     W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           1.967     3.425    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          1.630     5.151    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.456     5.607 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/Q
-                         net (fo=6, routed)           1.109     6.716    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[0]
-    SLICE_X3Y33          LUT5 (Prop_lut5_I2_O)        0.124     6.840 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
-                         net (fo=6, routed)           0.551     7.391    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
-    SLICE_X2Y33          LUT4 (Prop_lut4_I3_O)        0.124     7.515 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
-                         net (fo=10, routed)          0.344     7.859    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
-    SLICE_X1Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/CE
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.542     7.961    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/CE
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -770,15 +416,369 @@ Slack (MET) :             7.028ns  (required time - arrival time)
                          net (fo=1, routed)           1.862    13.250    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X1Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/C
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/C
                          clock pessimism              0.274    15.127    
                          clock uncertainty           -0.035    15.092    
-    SLICE_X1Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]
+    SLICE_X2Y33          FDCE (Setup_fdce_C_CE)      -0.169    14.923    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]
+  -------------------------------------------------------------------
+                         required time                         14.923    
+                         arrival time                          -7.961    
+  -------------------------------------------------------------------
+                         slack                                  6.962    
+
+Slack (MET) :             7.116ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        2.623ns  (logic 0.704ns (26.839%)  route 1.919ns (73.161%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.148ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.353     7.771    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    W5                                                0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
+                         clock pessimism              0.274    15.127    
+                         clock uncertainty           -0.035    15.092    
+    SLICE_X3Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]
   -------------------------------------------------------------------
                          required time                         14.887    
-                         arrival time                          -7.859    
+                         arrival time                          -7.771    
   -------------------------------------------------------------------
-                         slack                                  7.028    
+                         slack                                  7.116    
+
+Slack (MET) :             7.116ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        2.623ns  (logic 0.704ns (26.839%)  route 1.919ns (73.161%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.148ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.353     7.771    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    W5                                                0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/C
+                         clock pessimism              0.274    15.127    
+                         clock uncertainty           -0.035    15.092    
+    SLICE_X3Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]
+  -------------------------------------------------------------------
+                         required time                         14.887    
+                         arrival time                          -7.771    
+  -------------------------------------------------------------------
+                         slack                                  7.116    
+
+Slack (MET) :             7.116ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        2.623ns  (logic 0.704ns (26.839%)  route 1.919ns (73.161%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.148ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.353     7.771    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    W5                                                0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]/C
+                         clock pessimism              0.274    15.127    
+                         clock uncertainty           -0.035    15.092    
+    SLICE_X3Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]
+  -------------------------------------------------------------------
+                         required time                         14.887    
+                         arrival time                          -7.771    
+  -------------------------------------------------------------------
+                         slack                                  7.116    
+
+Slack (MET) :             7.116ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        2.623ns  (logic 0.704ns (26.839%)  route 1.919ns (73.161%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.021ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.853ns = ( 14.853 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.148ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.353     7.771    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    W5                                                0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.512    14.853    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/C
+                         clock pessimism              0.274    15.127    
+                         clock uncertainty           -0.035    15.092    
+    SLICE_X3Y33          FDCE (Setup_fdce_C_CE)      -0.205    14.887    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]
+  -------------------------------------------------------------------
+                         required time                         14.887    
+                         arrival time                          -7.771    
+  -------------------------------------------------------------------
+                         slack                                  7.116    
+
+Slack (MET) :             7.124ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        2.614ns  (logic 0.704ns (26.934%)  route 1.910ns (73.066%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.022ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.852ns = ( 14.852 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.148ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.344     7.762    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X3Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    W5                                                0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.511    14.852    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/C
+                         clock pessimism              0.274    15.126    
+                         clock uncertainty           -0.035    15.091    
+    SLICE_X3Y32          FDCE (Setup_fdce_C_CE)      -0.205    14.886    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]
+  -------------------------------------------------------------------
+                         required time                         14.886    
+                         arrival time                          -7.762    
+  -------------------------------------------------------------------
+                         slack                                  7.124    
+
+Slack (MET) :             7.124ns  (required time - arrival time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        2.614ns  (logic 0.704ns (26.934%)  route 1.910ns (73.066%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.022ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.852ns = ( 14.852 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.148ns
+    Clock Pessimism Removal (CPR):    0.274ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.458     1.458 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.967     3.425    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.521 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.627     5.148    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.456     5.604 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/Q
+                         net (fo=3, routed)           1.082     6.687    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[4]
+    SLICE_X3Y31          LUT5 (Prop_lut5_I1_O)        0.124     6.811 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2/O
+                         net (fo=8, routed)           0.484     7.294    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_2_n_0
+    SLICE_X2Y31          LUT6 (Prop_lut6_I4_O)        0.124     7.418 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1/O
+                         net (fo=10, routed)          0.344     7.762    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_1_n_0
+    SLICE_X3Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    W5                                                0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         1.388    11.388 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.862    13.250    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    13.341 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          1.511    14.852    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/C
+                         clock pessimism              0.274    15.126    
+                         clock uncertainty           -0.035    15.091    
+    SLICE_X3Y32          FDCE (Setup_fdce_C_CE)      -0.205    14.886    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]
+  -------------------------------------------------------------------
+                         required time                         14.886    
+                         arrival time                          -7.762    
+  -------------------------------------------------------------------
+                         slack                                  7.124    
 
 
 
@@ -786,66 +786,15 @@ Slack (MET) :             7.028ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.143ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/D
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.276ns  (logic 0.186ns (67.282%)  route 0.090ns (32.718%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.986ns
-    Source Clock Delay      (SCD):    1.473ns
-    Clock Pessimism Removal (CPR):    0.500ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/Q
-                         net (fo=7, routed)           0.090     1.705    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[6]
-    SLICE_X2Y33          LUT6 (Prop_lut6_I3_O)        0.045     1.750 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[5]_i_1/O
-                         net (fo=1, routed)           0.000     1.750    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[5]
-    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.859     1.986    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
-                         clock pessimism             -0.500     1.486    
-    SLICE_X2Y33          FDCE (Hold_fdce_C_D)         0.120     1.606    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]
-  -------------------------------------------------------------------
-                         required time                         -1.606    
-                         arrival time                           1.750    
-  -------------------------------------------------------------------
-                         slack                                  0.143    
-
-Slack (MET) :             0.169ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/C
+Slack (MET) :             0.201ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/D
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.273ns  (logic 0.186ns (68.117%)  route 0.087ns (31.883%))
+  Data Path Delay:        0.335ns  (logic 0.186ns (55.592%)  route 0.149ns (44.408%))
   Logic Levels:           1  (LUT6=1)
   Clock Path Skew:        0.013ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    1.986ns
@@ -862,13 +811,13 @@ Slack (MET) :             0.169ns  (arrival time - required time)
                          net (fo=1, routed)           0.631     0.858    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/C
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X0Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/Q
-                         net (fo=6, routed)           0.087     1.701    U_VGA_DECODER/U_PIXEL_COUNTER/w_Ypixel[5]
-    SLICE_X1Y33          LUT6 (Prop_lut6_I3_O)        0.045     1.746 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_2/O
-                         net (fo=1, routed)           0.000     1.746    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]
-    SLICE_X1Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/D
+    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/Q
+                         net (fo=12, routed)          0.149     1.763    U_VGA_DECODER/U_PIXEL_COUNTER/w_Ypixel[0]
+    SLICE_X2Y33          LUT6 (Prop_lut6_I2_O)        0.045     1.808 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]_i_2/O
+                         net (fo=1, routed)           0.000     1.808    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[9]
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -879,182 +828,29 @@ Slack (MET) :             0.169ns  (arrival time - required time)
                          net (fo=1, routed)           0.685     1.099    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          0.859     1.986    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X1Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/C
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]/C
                          clock pessimism             -0.500     1.486    
-    SLICE_X1Y33          FDCE (Hold_fdce_C_D)         0.091     1.577    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]
+    SLICE_X2Y33          FDCE (Hold_fdce_C_D)         0.121     1.607    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]
   -------------------------------------------------------------------
-                         required time                         -1.577    
-                         arrival time                           1.746    
+                         required time                         -1.607    
+                         arrival time                           1.808    
   -------------------------------------------------------------------
-                         slack                                  0.169    
+                         slack                                  0.201    
 
-Slack (MET) :             0.181ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/C
-                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/D
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.285ns  (logic 0.186ns (65.213%)  route 0.099ns (34.787%))
-  Logic Levels:           1  (LUT2=1)
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.987ns
-    Source Clock Delay      (SCD):    1.474ns
-    Clock Pessimism Removal (CPR):    0.500ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.591     1.474    U_VGA_DECODER/U_PCLK_GEN/CLK
-    SLICE_X0Y34          FDRE                                         r  U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X0Y34          FDRE (Prop_fdre_C_Q)         0.141     1.615 r  U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/Q
-                         net (fo=3, routed)           0.099     1.714    U_VGA_DECODER/U_PCLK_GEN/r_counter[0]
-    SLICE_X1Y34          LUT2 (Prop_lut2_I0_O)        0.045     1.759 r  U_VGA_DECODER/U_PCLK_GEN/o_pclk_i_1/O
-                         net (fo=1, routed)           0.000     1.759    U_VGA_DECODER/U_PCLK_GEN/o_pclk_i_1_n_0
-    SLICE_X1Y34          FDCE                                         r  U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.860     1.987    U_VGA_DECODER/U_PCLK_GEN/CLK
-    SLICE_X1Y34          FDCE                                         r  U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
-                         clock pessimism             -0.500     1.487    
-    SLICE_X1Y34          FDCE (Hold_fdce_C_D)         0.091     1.578    U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg
-  -------------------------------------------------------------------
-                         required time                         -1.578    
-                         arrival time                           1.759    
-  -------------------------------------------------------------------
-                         slack                                  0.181    
-
-Slack (MET) :             0.212ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/D
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.348ns  (logic 0.186ns (53.516%)  route 0.162ns (46.484%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.987ns
-    Source Clock Delay      (SCD):    1.473ns
-    Clock Pessimism Removal (CPR):    0.499ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/Q
-                         net (fo=7, routed)           0.162     1.776    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[6]
-    SLICE_X2Y34          LUT6 (Prop_lut6_I5_O)        0.045     1.821 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_1/O
-                         net (fo=1, routed)           0.000     1.821    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.860     1.987    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/C
-                         clock pessimism             -0.499     1.488    
-    SLICE_X2Y34          FDCE (Hold_fdce_C_D)         0.121     1.609    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]
-  -------------------------------------------------------------------
-                         required time                         -1.609    
-                         arrival time                           1.821    
-  -------------------------------------------------------------------
-                         slack                                  0.212    
-
-Slack (MET) :             0.215ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/D
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.350ns  (logic 0.186ns (53.210%)  route 0.164ns (46.790%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.987ns
-    Source Clock Delay      (SCD):    1.473ns
-    Clock Pessimism Removal (CPR):    0.499ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/Q
-                         net (fo=7, routed)           0.164     1.778    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[6]
-    SLICE_X2Y34          LUT6 (Prop_lut6_I3_O)        0.045     1.823 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[8]_i_1/O
-                         net (fo=1, routed)           0.000     1.823    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[8]
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.860     1.987    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/C
-                         clock pessimism             -0.499     1.488    
-    SLICE_X2Y34          FDCE (Hold_fdce_C_D)         0.120     1.608    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]
-  -------------------------------------------------------------------
-                         required time                         -1.608    
-                         arrival time                           1.823    
-  -------------------------------------------------------------------
-                         slack                                  0.215    
-
-Slack (MET) :             0.224ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/C
+Slack (MET) :             0.210ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/D
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.316ns  (logic 0.227ns (71.758%)  route 0.089ns (28.242%))
+  Data Path Delay:        0.344ns  (logic 0.186ns (54.135%)  route 0.158ns (45.865%))
   Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    1.986ns
     Source Clock Delay      (SCD):    1.473ns
-    Clock Pessimism Removal (CPR):    0.513ns
+    Clock Pessimism Removal (CPR):    0.500ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
@@ -1066,13 +862,13 @@ Slack (MET) :             0.224ns  (arrival time - required time)
                          net (fo=1, routed)           0.631     0.858    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/C
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X0Y33          FDCE (Prop_fdce_C_Q)         0.128     1.601 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[7]/Q
-                         net (fo=5, routed)           0.089     1.690    U_VGA_DECODER/U_PIXEL_COUNTER/w_Ypixel[7]
-    SLICE_X0Y33          LUT6 (Prop_lut6_I2_O)        0.099     1.789 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[8]_i_1/O
-                         net (fo=1, routed)           0.000     1.789    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[8]
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/D
+    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/Q
+                         net (fo=12, routed)          0.158     1.772    U_VGA_DECODER/U_PIXEL_COUNTER/w_Ypixel[0]
+    SLICE_X2Y33          LUT6 (Prop_lut6_I2_O)        0.045     1.817 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[8]_i_1/O
+                         net (fo=1, routed)           0.000     1.817    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[8]
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -1083,28 +879,28 @@ Slack (MET) :             0.224ns  (arrival time - required time)
                          net (fo=1, routed)           0.685     1.099    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
                          net (fo=23, routed)          0.859     1.986    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/C
-                         clock pessimism             -0.513     1.473    
-    SLICE_X0Y33          FDCE (Hold_fdce_C_D)         0.092     1.565    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]
+    SLICE_X2Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/C
+                         clock pessimism             -0.500     1.486    
+    SLICE_X2Y33          FDCE (Hold_fdce_C_D)         0.121     1.607    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]
   -------------------------------------------------------------------
-                         required time                         -1.565    
-                         arrival time                           1.789    
+                         required time                         -1.607    
+                         arrival time                           1.817    
   -------------------------------------------------------------------
-                         slack                                  0.224    
+                         slack                                  0.210    
 
-Slack (MET) :             0.255ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
+Slack (MET) :             0.220ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/CE
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/D
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.253ns  (logic 0.141ns (55.757%)  route 0.112ns (44.243%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.014ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.987ns
-    Source Clock Delay      (SCD):    1.474ns
+  Data Path Delay:        0.327ns  (logic 0.186ns (56.954%)  route 0.141ns (43.046%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.986ns
+    Source Clock Delay      (SCD):    1.472ns
     Clock Pessimism Removal (CPR):    0.499ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -1116,61 +912,14 @@ Slack (MET) :             0.255ns  (arrival time - required time)
     W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           0.631     0.858    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.591     1.474    U_VGA_DECODER/U_PCLK_GEN/CLK
-    SLICE_X1Y34          FDCE                                         r  U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
+                         net (fo=23, routed)          0.589     1.472    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X1Y34          FDCE (Prop_fdce_C_Q)         0.141     1.615 r  U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/Q
-                         net (fo=11, routed)          0.112     1.727    U_VGA_DECODER/U_PIXEL_COUNTER/E[0]
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/CE
-  -------------------------------------------------------------------    -------------------
-
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.860     1.987    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/C
-                         clock pessimism             -0.499     1.488    
-    SLICE_X2Y34          FDCE (Hold_fdce_C_CE)       -0.016     1.472    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]
-  -------------------------------------------------------------------
-                         required time                         -1.472    
-                         arrival time                           1.727    
-  -------------------------------------------------------------------
-                         slack                                  0.255    
-
-Slack (MET) :             0.255ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/CE
-                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             sys_clk_pin
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.253ns  (logic 0.141ns (55.757%)  route 0.112ns (44.243%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.014ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.987ns
-    Source Clock Delay      (SCD):    1.474ns
-    Clock Pessimism Removal (CPR):    0.499ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock sys_clk_pin rise edge)
-                                                      0.000     0.000 r  
-    W5                                                0.000     0.000 r  i_clk (IN)
-                         net (fo=0)                   0.000     0.000    i_clk
-    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
-                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
-    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.591     1.474    U_VGA_DECODER/U_PCLK_GEN/CLK
-    SLICE_X1Y34          FDCE                                         r  U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X1Y34          FDCE (Prop_fdce_C_Q)         0.141     1.615 r  U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/Q
-                         net (fo=11, routed)          0.112     1.727    U_VGA_DECODER/U_PIXEL_COUNTER/E[0]
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/CE
+    SLICE_X3Y32          FDCE (Prop_fdce_C_Q)         0.141     1.613 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]/Q
+                         net (fo=5, routed)           0.141     1.754    U_VGA_DECODER/U_PIXEL_COUNTER/w_Ypixel[4]
+    SLICE_X3Y33          LUT6 (Prop_lut6_I0_O)        0.045     1.799 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[0]_i_1/O
+                         net (fo=1, routed)           0.000     1.799    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[0]
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -1180,29 +929,29 @@ Slack (MET) :             0.255ns  (arrival time - required time)
     W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           0.685     1.099    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.860     1.987    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X2Y34          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/C
-                         clock pessimism             -0.499     1.488    
-    SLICE_X2Y34          FDCE (Hold_fdce_C_CE)       -0.016     1.472    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]
+                         net (fo=23, routed)          0.859     1.986    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
+                         clock pessimism             -0.499     1.487    
+    SLICE_X3Y33          FDCE (Hold_fdce_C_D)         0.092     1.579    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]
   -------------------------------------------------------------------
-                         required time                         -1.472    
-                         arrival time                           1.727    
+                         required time                         -1.579    
+                         arrival time                           1.799    
   -------------------------------------------------------------------
-                         slack                                  0.255    
+                         slack                                  0.220    
 
-Slack (MET) :             0.282ns  (arrival time - required time)
-  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/C
+Slack (MET) :             0.247ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/D
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/D
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.374ns  (logic 0.186ns (49.744%)  route 0.188ns (50.256%))
+  Data Path Delay:        0.368ns  (logic 0.209ns (56.858%)  route 0.159ns (43.142%))
   Logic Levels:           1  (LUT6=1)
   Clock Path Skew:        0.000ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.986ns
-    Source Clock Delay      (SCD):    1.473ns
+    Destination Clock Delay (DCD):    1.985ns
+    Source Clock Delay      (SCD):    1.472ns
     Clock Pessimism Removal (CPR):    0.513ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -1214,14 +963,14 @@ Slack (MET) :             0.282ns  (arrival time - required time)
     W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           0.631     0.858    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/C
+                         net (fo=23, routed)          0.589     1.472    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X0Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 f  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]/Q
-                         net (fo=4, routed)           0.188     1.802    U_VGA_DECODER/U_PIXEL_COUNTER/w_Ypixel[8]
-    SLICE_X0Y33          LUT6 (Prop_lut6_I1_O)        0.045     1.847 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[5]_i_1/O
-                         net (fo=1, routed)           0.000     1.847    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[5]
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/D
+    SLICE_X2Y32          FDCE (Prop_fdce_C_Q)         0.164     1.636 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/Q
+                         net (fo=9, routed)           0.159     1.795    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[5]
+    SLICE_X2Y32          LUT6 (Prop_lut6_I0_O)        0.045     1.840 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]_i_1/O
+                         net (fo=1, routed)           0.000     1.840    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[9]
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -1231,29 +980,182 @@ Slack (MET) :             0.282ns  (arrival time - required time)
     W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           0.685     1.099    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.859     1.986    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X0Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]/C
-                         clock pessimism             -0.513     1.473    
-    SLICE_X0Y33          FDCE (Hold_fdce_C_D)         0.092     1.565    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]
+                         net (fo=23, routed)          0.858     1.985    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/C
+                         clock pessimism             -0.513     1.472    
+    SLICE_X2Y32          FDCE (Hold_fdce_C_D)         0.121     1.593    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]
   -------------------------------------------------------------------
-                         required time                         -1.565    
+                         required time                         -1.593    
+                         arrival time                           1.840    
+  -------------------------------------------------------------------
+                         slack                                  0.247    
+
+Slack (MET) :             0.249ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        0.370ns  (logic 0.209ns (56.550%)  route 0.161ns (43.450%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.985ns
+    Source Clock Delay      (SCD):    1.472ns
+    Clock Pessimism Removal (CPR):    0.513ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.589     1.472    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y32          FDCE (Prop_fdce_C_Q)         0.164     1.636 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/Q
+                         net (fo=9, routed)           0.161     1.797    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[5]
+    SLICE_X2Y32          LUT6 (Prop_lut6_I0_O)        0.045     1.842 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[8]_i_1/O
+                         net (fo=1, routed)           0.000     1.842    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[8]
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.858     1.985    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/C
+                         clock pessimism             -0.513     1.472    
+    SLICE_X2Y32          FDCE (Hold_fdce_C_D)         0.121     1.593    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]
+  -------------------------------------------------------------------
+                         required time                         -1.593    
+                         arrival time                           1.842    
+  -------------------------------------------------------------------
+                         slack                                  0.249    
+
+Slack (MET) :             0.257ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        0.361ns  (logic 0.186ns (51.513%)  route 0.175ns (48.487%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.985ns
+    Source Clock Delay      (SCD):    1.473ns
+    Clock Pessimism Removal (CPR):    0.499ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.141     1.614 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/Q
+                         net (fo=8, routed)           0.175     1.789    U_VGA_DECODER/U_PIXEL_COUNTER/w_Ypixel[1]
+    SLICE_X3Y32          LUT6 (Prop_lut6_I0_O)        0.045     1.834 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[3]_i_1/O
+                         net (fo=1, routed)           0.000     1.834    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter[3]
+    SLICE_X3Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.858     1.985    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]/C
+                         clock pessimism             -0.499     1.486    
+    SLICE_X3Y32          FDCE (Hold_fdce_C_D)         0.091     1.577    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]
+  -------------------------------------------------------------------
+                         required time                         -1.577    
+                         arrival time                           1.834    
+  -------------------------------------------------------------------
+                         slack                                  0.257    
+
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        0.376ns  (logic 0.230ns (61.232%)  route 0.146ns (38.768%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.984ns
+    Source Clock Delay      (SCD):    1.471ns
+    Clock Pessimism Removal (CPR):    0.513ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.588     1.471    U_VGA_DECODER/U_PCLK_GEN/CLK
+    SLICE_X1Y31          FDCE                                         r  U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y31          FDCE (Prop_fdce_C_Q)         0.128     1.599 r  U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/Q
+                         net (fo=2, routed)           0.146     1.745    U_VGA_DECODER/U_PCLK_GEN/r_counter[1]
+    SLICE_X1Y31          LUT2 (Prop_lut2_I1_O)        0.102     1.847 r  U_VGA_DECODER/U_PCLK_GEN/r_counter[1]_i_1/O
+                         net (fo=1, routed)           0.000     1.847    U_VGA_DECODER/U_PCLK_GEN/r_counter[1]_i_1_n_0
+    SLICE_X1Y31          FDCE                                         r  U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.857     1.984    U_VGA_DECODER/U_PCLK_GEN/CLK
+    SLICE_X1Y31          FDCE                                         r  U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
+                         clock pessimism             -0.513     1.471    
+    SLICE_X1Y31          FDCE (Hold_fdce_C_D)         0.107     1.578    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -1.578    
                          arrival time                           1.847    
   -------------------------------------------------------------------
-                         slack                                  0.282    
+                         slack                                  0.269    
 
-Slack (MET) :             0.297ns  (arrival time - required time)
+Slack (MET) :             0.274ns  (arrival time - required time)
   Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/D
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/D
                             (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             sys_clk_pin
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
-  Data Path Delay:        0.404ns  (logic 0.231ns (57.247%)  route 0.173ns (42.753%))
-  Logic Levels:           1  (LUT4=1)
+  Data Path Delay:        0.366ns  (logic 0.186ns (50.805%)  route 0.180ns (49.195%))
+  Logic Levels:           1  (LUT6=1)
   Clock Path Skew:        0.000ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    1.986ns
-    Source Clock Delay      (SCD):    1.473ns
+    Destination Clock Delay (DCD):    1.984ns
+    Source Clock Delay      (SCD):    1.471ns
     Clock Pessimism Removal (CPR):    0.513ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -1265,14 +1167,14 @@ Slack (MET) :             0.297ns  (arrival time - required time)
     W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           0.631     0.858    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.590     1.473    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
+                         net (fo=23, routed)          0.588     1.471    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y33          FDCE (Prop_fdce_C_Q)         0.128     1.601 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/Q
-                         net (fo=5, routed)           0.173     1.774    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[1]
-    SLICE_X3Y33          LUT4 (Prop_lut4_I2_O)        0.103     1.877 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[3]_i_1/O
-                         net (fo=1, routed)           0.000     1.877    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[3]
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/D
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.141     1.612 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/Q
+                         net (fo=5, routed)           0.180     1.792    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[1]
+    SLICE_X3Y31          LUT6 (Prop_lut6_I5_O)        0.045     1.837 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[1]_i_1/O
+                         net (fo=1, routed)           0.000     1.837    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[1]
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock sys_clk_pin rise edge)
@@ -1282,15 +1184,117 @@ Slack (MET) :             0.297ns  (arrival time - required time)
     W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
                          net (fo=1, routed)           0.685     1.099    i_clk_IBUF
     BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
-                         net (fo=23, routed)          0.859     1.986    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
-    SLICE_X3Y33          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/C
-                         clock pessimism             -0.513     1.473    
-    SLICE_X3Y33          FDCE (Hold_fdce_C_D)         0.107     1.580    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]
+                         net (fo=23, routed)          0.857     1.984    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
+                         clock pessimism             -0.513     1.471    
+    SLICE_X3Y31          FDCE (Hold_fdce_C_D)         0.092     1.563    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]
   -------------------------------------------------------------------
-                         required time                         -1.580    
-                         arrival time                           1.877    
+                         required time                         -1.563    
+                         arrival time                           1.837    
   -------------------------------------------------------------------
-                         slack                                  0.297    
+                         slack                                  0.274    
+
+Slack (MET) :             0.274ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        0.365ns  (logic 0.186ns (50.911%)  route 0.179ns (49.089%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.984ns
+    Source Clock Delay      (SCD):    1.471ns
+    Clock Pessimism Removal (CPR):    0.513ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.588     1.471    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y31          FDCE (Prop_fdce_C_Q)         0.141     1.612 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/Q
+                         net (fo=4, routed)           0.179     1.791    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[2]
+    SLICE_X3Y31          LUT6 (Prop_lut6_I5_O)        0.045     1.836 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[2]_i_1/O
+                         net (fo=1, routed)           0.000     1.836    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[2]
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.857     1.984    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X3Y31          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
+                         clock pessimism             -0.513     1.471    
+    SLICE_X3Y31          FDCE (Hold_fdce_C_D)         0.091     1.562    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]
+  -------------------------------------------------------------------
+                         required time                         -1.562    
+                         arrival time                           1.836    
+  -------------------------------------------------------------------
+                         slack                                  0.274    
+
+Slack (MET) :             0.275ns  (arrival time - required time)
+  Source:                 U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk_pin rise@0.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        0.395ns  (logic 0.209ns (52.893%)  route 0.186ns (47.107%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.985ns
+    Source Clock Delay      (SCD):    1.472ns
+    Clock Pessimism Removal (CPR):    0.513ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.226     0.226 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.631     0.858    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.884 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.589     1.472    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y32          FDCE (Prop_fdce_C_Q)         0.164     1.636 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/Q
+                         net (fo=9, routed)           0.186     1.822    U_VGA_DECODER/U_PIXEL_COUNTER/w_Xpixel[5]
+    SLICE_X2Y32          LUT6 (Prop_lut6_I0_O)        0.045     1.867 r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[5]_i_1/O
+                         net (fo=1, routed)           0.000     1.867    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter[5]
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    W5                                                0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk
+    W5                   IBUF (Prop_ibuf_I_O)         0.414     0.414 r  i_clk_IBUF_inst/O
+                         net (fo=1, routed)           0.685     1.099    i_clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     1.128 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=23, routed)          0.858     1.985    U_VGA_DECODER/U_PIXEL_COUNTER/CLK
+    SLICE_X2Y32          FDCE                                         r  U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
+                         clock pessimism             -0.513     1.472    
+    SLICE_X2Y32          FDCE (Hold_fdce_C_D)         0.120     1.592    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -1.592    
+                         arrival time                           1.867    
+  -------------------------------------------------------------------
+                         slack                                  0.275    
 
 
 
@@ -1305,35 +1309,35 @@ Sources:            { i_clk }
 
 Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
 Min Period        n/a     BUFG/I   n/a            2.155         10.000      7.845      BUFGCTRL_X0Y0  i_clk_IBUF_BUFG_inst/I
-Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X1Y34    U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
-Min Period        n/a     FDRE/C   n/a            1.000         10.000      9.000      SLICE_X0Y34    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/C
-Min Period        n/a     FDRE/C   n/a            1.000         10.000      9.000      SLICE_X0Y34    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
-Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
-Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
-Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/C
-Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X2Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
-Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X2Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X1Y34    U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
-Low Pulse Width   Fast    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X0Y34    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/C
-Low Pulse Width   Fast    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X0Y34    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X2Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X2Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
-Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
-High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X1Y34    U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
-High Pulse Width  Slow    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X0Y34    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/C
-High Pulse Width  Slow    FDRE/C   n/a            0.500         5.000       4.500      SLICE_X0Y34    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
-High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-High Pulse Width  Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
-High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
-High Pulse Width  Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
-High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
-High Pulse Width  Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
-High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X1Y31    U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X1Y31    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X1Y31    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X4Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+Min Period        n/a     FDCE/C   n/a            1.000         10.000      9.000      SLICE_X2Y32    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X1Y31    U_VGA_DECODER/U_PCLK_GEN/o_pclk_reg/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X1Y31    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[0]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X1Y31    U_VGA_DECODER/U_PCLK_GEN/r_counter_reg[1]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X4Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[0]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[1]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[2]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[3]/C
+Low Pulse Width   Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y31    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[4]/C
+Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
+Low Pulse Width   Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X2Y32    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[5]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X2Y32    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[6]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X2Y32    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[7]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X2Y32    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X2Y32    U_VGA_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
+High Pulse Width  Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[0]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/C
+High Pulse Width  Fast    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]/C
+High Pulse Width  Slow    FDCE/C   n/a            0.500         5.000       4.500      SLICE_X3Y33    U_VGA_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]/C
 
 
 

@@ -118,7 +118,7 @@ module pixel_counter #(
         end else begin
             if (i_pclk) begin
                 if (o_Hcounter == COL - 1) begin
-                    if (o_Vcounter == COL - 1) begin
+                    if (o_Vcounter == ROW - 1) begin
                         o_Vcounter <= 0;
                     end else begin
                         o_Vcounter <= o_Vcounter + 1;
@@ -144,6 +144,7 @@ module pclk_gen (
     // SL
     always_ff @(posedge i_clk or posedge i_rst) begin
         if (i_rst) begin
+            r_counter <= 0;
             o_pclk <= 1'b0;
         end else begin
             if (r_counter == 2'd3) begin
