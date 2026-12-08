@@ -9,9 +9,9 @@ module vga_top #(
     input  logic       i_clk,
     input  logic       i_rst,
     // port
-    input        [3:0] i_sw_red,
-    input        [3:0] i_sw_green,
-    input        [3:0] i_sw_blue,
+    // input        [3:0] i_sw_red,
+    // input        [3:0] i_sw_green,
+    // input        [3:0] i_sw_blue,
     output logic       o_Hsync,
     output logic       o_Vsync,
     output logic [3:0] o_port_red,
@@ -39,9 +39,9 @@ module vga_top #(
     // instantiation
     vga_rgb_sw U_VGA_RGB_SW (
         // sw
-        .i_sw_red    (i_sw_red),
-        .i_sw_green  (i_sw_green),
-        .i_sw_blue   (i_sw_blue),
+        // .i_sw_red    (i_sw_red),
+        // .i_sw_green  (i_sw_green),
+        // .i_sw_blue   (i_sw_blue),
         // control signal
         .i_de        (w_de),
         .i_Xpixel    (w_Xpixel),

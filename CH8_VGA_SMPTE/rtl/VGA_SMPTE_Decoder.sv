@@ -8,9 +8,10 @@ module vga_decoder #(
     // clock, reset
     input  logic                       i_clk,
     input  logic                       i_rst,
-    // port
+    // external port
     output logic                       o_Hsync,
     output logic                       o_Vsync,
+    // control signal
     output logic [$clog2(COL) - 1 : 0] o_Xpixel,
     output logic [$clog2(ROW) - 1 : 0] o_Ypixel,
     output logic                       o_de
@@ -64,8 +65,10 @@ module counter_decoder #(
 ) (
     input  logic [$clog2(COL) - 1 : 0] i_Hcounter,  // 10bit
     input  logic [$clog2(ROW) - 1 : 0] i_Vcounter,  // 10bit
+    // external port
     output logic                       o_Hsync,
     output logic                       o_Vsync,
+    // control signal
     output logic                       o_de,
     output logic [$clog2(COL) - 1 : 0] o_Xpixel,    // 10bit
     output logic [$clog2(ROW) - 1 : 0] o_Ypixel     // 10bit
