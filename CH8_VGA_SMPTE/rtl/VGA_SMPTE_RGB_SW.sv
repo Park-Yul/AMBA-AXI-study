@@ -5,8 +5,6 @@ module vga_rgb_sw #(
     parameter COL = 800,
     parameter ROW = 525
 ) (
-    // sw
-    // input  logic                       i_sw,
     // control signal
     input  logic                       i_de,
     input  logic [$clog2(COL) - 1 : 0] i_Xpixel,

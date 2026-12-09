@@ -42,6 +42,6 @@ EAStep()
 
 # pre-commands:
 /bin/touch .init_design.begin.rst
-EAStep vivado -log vga_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source vga_top.tcl -notrace
+EAStep vivado -log vga_smpte_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source vga_smpte_top.tcl -notrace
 
 

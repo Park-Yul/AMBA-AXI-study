@@ -40,4 +40,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log vga_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source vga_top.tcl
+EAStep vivado -log vga_smpte_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source vga_smpte_top.tcl
