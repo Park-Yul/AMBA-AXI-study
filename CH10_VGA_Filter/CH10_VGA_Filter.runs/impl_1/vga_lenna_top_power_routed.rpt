@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date             : Thu Dec 10 14:41:53 2026
+| Date             : Thu Dec 10 17:10:56 2026
 | Host             : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 | Command          : report_power -file vga_lenna_top_power_routed.rpt -pb vga_lenna_top_power_summary_routed.pb -rpx vga_lenna_top_power_routed.rpx
 | Design           : vga_lenna_top
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.136        |
+| Total On-Chip Power (W)  | 0.131        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.063        |
+| Dynamic (W)              | 0.057        |
 | Device Static (W)        | 0.073        |
 | Effective TJA (C/W)      | 5.0          |
 | Max Ambient (C)          | 84.3         |
@@ -49,22 +49,24 @@ Table of Contents
 1.1 On-Chip Components
 ----------------------
 
-+-------------------------+-----------+----------+-----------+-----------------+
-| On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
-+-------------------------+-----------+----------+-----------+-----------------+
-| Clocks                  |     0.003 |        3 |       --- |             --- |
-| Slice Logic             |    <0.001 |      290 |       --- |             --- |
-|   LUT as Logic          |    <0.001 |      132 |     20800 |            0.63 |
-|   CARRY4                |    <0.001 |       20 |      8150 |            0.25 |
-|   Register              |    <0.001 |       81 |     41600 |            0.19 |
-|   LUT as Shift Register |    <0.001 |        2 |      9600 |            0.02 |
-|   Others                |     0.000 |       11 |       --- |             --- |
-| Signals                 |    <0.001 |      245 |       --- |             --- |
-| Block RAM               |     0.038 |       36 |        50 |           72.00 |
-| I/O                     |     0.021 |       23 |       106 |           21.70 |
-| Static Power            |     0.073 |          |           |                 |
-| Total                   |     0.136 |          |           |                 |
-+-------------------------+-----------+----------+-----------+-----------------+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     0.003 |        3 |       --- |             --- |
+| Slice Logic              |    <0.001 |      591 |       --- |             --- |
+|   LUT as Logic           |    <0.001 |      220 |     20800 |            1.06 |
+|   LUT as Distributed RAM |    <0.001 |       80 |      9600 |            0.83 |
+|   CARRY4                 |    <0.001 |       26 |      8150 |            0.32 |
+|   F7/F8 Muxes            |    <0.001 |       56 |     32600 |            0.17 |
+|   Register               |    <0.001 |      133 |     41600 |            0.32 |
+|   LUT as Shift Register  |    <0.001 |        2 |      9600 |            0.02 |
+|   Others                 |     0.000 |       13 |       --- |             --- |
+| Signals                  |    <0.001 |      410 |       --- |             --- |
+| Block RAM                |     0.038 |       36 |        50 |           72.00 |
+| I/O                      |     0.014 |       28 |       106 |           26.42 |
+| Static Power             |     0.073 |          |           |                 |
+| Total                    |     0.131 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
 
 
 1.2 Power Supply Summary
@@ -73,9 +75,9 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.049 |       0.038 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.050 |       0.040 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.013 |       0.001 |      0.013 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.007 |       0.006 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.005 |       0.004 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -139,12 +141,13 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+--------------------+-----------+
-| Name               | Power (W) |
-+--------------------+-----------+
-| vga_lenna_top      |     0.063 |
-|   U_VGA_FILTER_IMG |     0.039 |
-|     U_IMGROM       |     0.039 |
-+--------------------+-----------+
++----------------------+-----------+
+| Name                 | Power (W) |
++----------------------+-----------+
+| vga_lenna_top        |     0.057 |
+|   U_VGA_FILTER_IMG   |     0.039 |
+|     U_IMGROM         |     0.039 |
+|   U_VGA_FILTER_SOBEL |     0.002 |
++----------------------+-----------+
 
 

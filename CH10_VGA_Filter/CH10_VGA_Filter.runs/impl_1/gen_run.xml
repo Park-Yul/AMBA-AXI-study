@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1796881229">
+<GenRun Id="impl_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1796890167">
   <File Type="BITSTR-BMM" Name="vga_lenna_top_bd.bmm"/>
   <File Type="OPT-METHODOLOGY-DRC" Name="vga_lenna_top_methodology_drc_opted.rpt"/>
   <File Type="INIT-TIMING" Name="vga_lenna_top_timing_summary_init.rpt"/>
@@ -85,6 +85,13 @@
       </FileInfo>
     </File>
     <File Path="$PPRDIR/rtl/VGA_Filter_Pipeline.sv">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/rtl/VGA_Filter_Sobel.sv">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>

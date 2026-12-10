@@ -13,6 +13,7 @@ module vga_filter_decoder #(
     output logic                       o_Hsync,
     output logic                       o_Vsync,
     // control signal
+    output logic                       o_pclk,
     output logic [$clog2(COL) - 1 : 0] o_Xpixel,
     output logic [$clog2(ROW) - 1 : 0] o_Ypixel,
     output logic                       o_de
@@ -21,6 +22,9 @@ module vga_filter_decoder #(
     logic w_pclk;
     logic [$clog2(COL) - 1 : 0] w_Hcounter;
     logic [$clog2(ROW) - 1 : 0] w_Vcounter;
+
+    // CL(assign)
+    assign o_pclk = w_pclk;
 
     // pclk_gen instantiation
     pclk_gen U_PCLK_GEN (

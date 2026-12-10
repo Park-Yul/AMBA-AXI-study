@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Thu Dec 10 14:41:52 2026
+| Date         : Thu Dec 10 17:10:55 2026
 | Host         : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 | Command      : report_drc -file vga_lenna_top_drc_routed.rpt -pb vga_lenna_top_drc_routed.pb -rpx vga_lenna_top_drc_routed.rpx
 | Design       : vga_lenna_top
@@ -46,27 +46,27 @@ Related violations: <none>
 
 REQP-1839#2 Warning
 RAMB36 async control check  
-The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[8]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[1]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#3 Warning
 RAMB36 async control check  
-The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Hcounter_reg[9]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#4 Warning
 RAMB36 async control check  
-The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[2]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[4]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#5 Warning
 RAMB36 async control check  
-The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[3]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#6 Warning
 RAMB36 async control check  
-The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[6]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#7 Warning
@@ -76,7 +76,7 @@ Related violations: <none>
 
 REQP-1839#8 Warning
 RAMB36 async control check  
-The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[8]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB36E1 U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1 has an input control pin U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_0_1/ADDRARDADDR[14] (net: U_VGA_FILTER_IMG/U_IMGROM/w_addr[14]) which is driven by a register (U_VGA_FILTER_DECODER/U_PIXEL_COUNTER/o_Vcounter_reg[9]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1839#9 Warning

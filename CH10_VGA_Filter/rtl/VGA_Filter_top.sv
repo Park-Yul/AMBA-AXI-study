@@ -17,6 +17,8 @@ module vga_lenna_top #(
     input  logic       i_bin_sw,
     input  logic       i_inv_sw,
     input  logic [3:0] i_threshold_sw,
+    input  logic       i_sobel_sw,
+    input  logic [3:0] i_sobel_threshold_sw,
     // external port
     output logic       o_Hsync,
     output logic       o_Vsync,
@@ -25,6 +27,7 @@ module vga_lenna_top #(
     output logic [3:0] o_port_blue
 );
     // logic
+    logic w_pclk;
     logic w_de;
     logic [$clog2(COL) - 1 : 0] w_Xpixel;
     logic [$clog2(ROW) - 1 : 0] w_Ypixel;
@@ -35,11 +38,33 @@ module vga_lenna_top #(
     logic w_Hsync, w_Vsync;
     logic e_Hsync, e_Vsync;
     logic h_Hsync, h_Vsync;
-    logic [11:0] w_rgb, e_rgb, h_rgb, w_rgb_out;
+    logic s_Hsync, s_Vsync;
+    logic [11:0] w_rgb, e_rgb, h_rgb, s_rgb, w_rgb_out;
 
     // CL(assign)
     // assign w_rgb = i_sw_mode ? {w_auto_red, w_auto_green, w_auto_blue} : {w_manu_red, w_manu_green, w_manu_blue};
     assign {o_port_red, o_port_green, o_port_blue} = w_rgb_out;
+
+    // 
+    vga_filter_sobel U_VGA_FILTER_SOBEL (
+        // clock, reset
+        .i_clk            (i_clk),
+        .i_rst            (i_rst),
+        // port
+        .i_Hsync          (s_Hsync),
+        .i_Vsync          (s_Vsync),
+        .i_pclk           (w_pclk),
+        .i_de             (w_de),
+        .i_Xpixel         (w_Xpixel),
+        .i_Ypixel         (w_Ypixel),
+        .i_sobel_en       (i_sobel_sw),
+        .i_sobel_threshold(i_sobel_threshold_sw),
+        .i_rgb            (s_rgb),
+        .o_Hsync          (o_Hsync),
+        .o_Vsync          (o_Vsync),
+        .o_rgb            (w_rgb_out)
+    );
+
 
     // vga_filter_binary instantiation
     vga_filter_binary U_VGA_FILTER_BINARY (
@@ -51,9 +76,9 @@ module vga_lenna_top #(
         .i_Hsync    (h_Hsync),
         .i_Vsync    (h_Vsync),
         .i_rgb      (h_rgb),
-        .o_Hsync    (o_Hsync),
-        .o_Vsync    (o_Vsync),
-        .o_rgb      (w_rgb_out)
+        .o_Hsync    (s_Hsync),
+        .o_Vsync    (s_Vsync),
+        .o_rgb      (s_rgb)
     );
 
 
@@ -105,6 +130,7 @@ module vga_lenna_top #(
         // port
         .o_Hsync (w_Hsync),
         .o_Vsync (w_Vsync),
+        .o_pclk  (w_pclk),
         .o_Xpixel(w_Xpixel),
         .o_Ypixel(w_Ypixel),
         .o_de    (w_de)

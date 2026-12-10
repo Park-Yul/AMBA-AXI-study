@@ -72,6 +72,7 @@ proc create_report { reportName command } {
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 4
 set_param synth.incrementalSynthesisCache C:/Users/kccistc/AppData/Roaming/Xilinx/Vivado/.Xil/Vivado-12080-DESKTOP-7CFQ9ND/incrSyn
+set_param xicom.use_bs_reader 1
 set_msg_config -id {Synth 8-256} -limit 10000
 set_msg_config -id {Synth 8-638} -limit 10000
 OPTRACE "Creating in-memory project" START { }
@@ -92,6 +93,7 @@ OPTRACE "Adding files" START { }
 read_verilog -library xil_defaultlib -sv {
   D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv
   D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Pipeline.sv
+  D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Sobel.sv
   D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_binary.sv
   D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_gray.sv
   D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv

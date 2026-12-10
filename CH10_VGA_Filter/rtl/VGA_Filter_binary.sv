@@ -21,7 +21,7 @@ module vga_filter_binary (
 
     // CL(assign)
     assign w_gray = i_rgb[11:8];
-    assign w_over = (w_gray >= i_threshold) ^ i_invert;
+    assign w_over = (w_gray > i_threshold) ^ i_invert;
     assign w_bin_rgb = w_over ? 12'hFFF : 12'h000;
 
     // SL
