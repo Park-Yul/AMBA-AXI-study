@@ -91,8 +91,10 @@ set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_verilog -library xil_defaultlib -sv {
+  D:/github/AMBA-AXI-study/CH8_VGA_SMPTE/rtl/VGA_RGB_SW.sv
   D:/github/AMBA-AXI-study/CH8_VGA_SMPTE/rtl/VGA_SMPTE_Decoder.sv
   D:/github/AMBA-AXI-study/CH8_VGA_SMPTE/rtl/colorbar_sol.sv
+  D:/github/AMBA-AXI-study/CH8_VGA_SMPTE/rtl/pinpline.sv
   D:/github/AMBA-AXI-study/CH8_VGA_SMPTE/rtl/VGA_SMPTE_top.sv
 }
 OPTRACE "Adding files" END { }

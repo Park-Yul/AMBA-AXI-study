@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 // vga_rgb_sw
-module vga_rgb_sw #(
+module vga_smpte_rgb #(
     parameter COL = 800,
     parameter ROW = 525
 ) (

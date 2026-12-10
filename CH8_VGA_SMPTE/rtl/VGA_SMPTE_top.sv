@@ -9,6 +9,11 @@ module vga_smpte_top #(
     // clock, reset
     input  logic       i_clk,
     input  logic       i_rst,
+    // port
+    input  logic       i_sw_mode,
+    input  logic [3:0] i_sw_red,
+    input  logic [3:0] i_sw_green,
+    input  logic [3:0] i_sw_blue,
     // external port
     output logic       o_Hsync,
     output logic       o_Vsync,
@@ -20,6 +25,30 @@ module vga_smpte_top #(
     logic w_de;
     logic [$clog2(COL) - 1 : 0] w_Xpixel;
     logic [$clog2(ROW) - 1 : 0] w_Ypixel;
+    logic [3:0] w_manu_red, w_manu_green, w_manu_blue;
+    logic [3:0] w_auto_red, w_auto_green, w_auto_blue;
+    // logic(for pipeline)
+    logic w_Hsync, w_Vsync;
+    logic [11:0] w_rgb, w_rgb_out;
+
+    // CL(assign)
+    assign w_rgb = i_sw_mode ? {w_auto_red, w_auto_green, w_auto_blue} : {w_manu_red, w_manu_green, w_manu_blue};
+    assign {o_port_red, o_port_green, o_port_blue} = w_rgb_out;
+
+    // pipeline instantiation
+    pipeline U_pipeline (
+        // clock, reset
+        .i_clk  (i_clk),
+        .i_rst  (i_rst),
+        // port
+        .i_Hsync(w_Hsync),
+        .i_Vsync(w_Vsync),
+        .i_rgb  (w_rgb),
+        .o_Hsync(o_Hsync),
+        .o_Vsync(o_Vsync),
+        .o_rgb  (w_rgb_out)
+    );
+
 
     // vga_decoder instantiation
     vga_decoder U_VGA_DECODER (
@@ -27,29 +56,44 @@ module vga_smpte_top #(
         .i_clk   (i_clk),
         .i_rst   (i_rst),
         // port
-        .o_Hsync (o_Hsync),
-        .o_Vsync (o_Vsync),
+        .o_Hsync (w_Hsync),
+        .o_Vsync (w_Vsync),
         .o_Xpixel(w_Xpixel),
         .o_Ypixel(w_Ypixel),
         .o_de    (w_de)
     );
 
-`ifdef SOLUTION
     // vga_rgb_sw instantiation
+    vga_rgb_sw U_VGA_RGB_SW (
+        // sw
+        .i_sw_red    (i_sw_red),
+        .i_sw_green  (i_sw_green),
+        .i_sw_blue   (i_sw_blue),
+        // control signal
+        .i_de        (w_de),
+        .i_Xpixel    (w_Xpixel),
+        .i_Ypixel    (w_Ypixel),
+        // port
+        .o_port_red  (w_manu_red),
+        .o_port_green(w_manu_green),
+        .o_port_blue (w_manu_blue)
+    );
+
+`ifdef SOLUTION
+    // coloarbar instantiation
     colorbar U_COLORBAR (
         // control signal
         .i_de        (w_de),
         .i_Xpixel    (w_Xpixel),
         .i_Ypixel    (w_Ypixel),
         // port
-        .o_port_red  (o_port_red),
-        .o_port_green(o_port_green),
-        .o_port_blue (o_port_blue)
+        .o_port_red  (w_auto_red),
+        .o_port_green(w_auto_green),
+        .o_port_blue (w_auto_blue)
     );
-
 `else
-    // vga_rgb_sw instantiation
-    vga_rgb_sw U_VGA_RGB_SW (
+    // vga_smpte_rgb instantiation
+    vga_smpte_rgb U_VGA_RGB_SW (
         // control signal
         .i_de        (w_de),
         .i_Xpixel    (w_Xpixel),

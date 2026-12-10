@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_vga_smpte_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_vga_smpte" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="2979937766fs"></ZoomStartTime>
+      <ZoomEndTime time="3020820745fs"></ZoomEndTime>
+      <Cursor1Time time="3000100000fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="210"></NameColumnWidth>
+      <ValueColumnWidth column_width="93"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="90" />
+   <wave_markers>
+      <marker time="2000000000" label="" />
+      <marker time="1000000000" label="" />
+   </wave_markers>
+   <wvobject type="divider" fp_name="divider8">
+      <obj_property name="label">tb signals</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/i_clk" type="logic">
+      <obj_property name="ElementShortName">i_clk</obj_property>
+      <obj_property name="ObjectShortName">i_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/i_rst" type="logic">
+      <obj_property name="ElementShortName">i_rst</obj_property>
+      <obj_property name="ObjectShortName">i_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/i_sw_mode" type="logic">
+      <obj_property name="ElementShortName">i_sw_mode</obj_property>
+      <obj_property name="ObjectShortName">i_sw_mode</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/i_sw_red" type="array">
+      <obj_property name="ElementShortName">i_sw_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/i_sw_green" type="array">
+      <obj_property name="ElementShortName">i_sw_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/i_sw_blue" type="array">
+      <obj_property name="ElementShortName">i_sw_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/o_Hsync" type="logic">
+      <obj_property name="ElementShortName">o_Hsync</obj_property>
+      <obj_property name="ObjectShortName">o_Hsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/o_Vsync" type="logic">
+      <obj_property name="ElementShortName">o_Vsync</obj_property>
+      <obj_property name="ObjectShortName">o_Vsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/o_port_red" type="array">
+      <obj_property name="ElementShortName">o_port_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/o_port_green" type="array">
+      <obj_property name="ElementShortName">o_port_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/o_port_blue" type="array">
+      <obj_property name="ElementShortName">o_port_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider9">
+      <obj_property name="label">U_VGA_SMPTE_TOP</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/i_clk" type="logic">
+      <obj_property name="ElementShortName">i_clk</obj_property>
+      <obj_property name="ObjectShortName">i_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/i_rst" type="logic">
+      <obj_property name="ElementShortName">i_rst</obj_property>
+      <obj_property name="ObjectShortName">i_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/i_sw_mode" type="logic">
+      <obj_property name="ElementShortName">i_sw_mode</obj_property>
+      <obj_property name="ObjectShortName">i_sw_mode</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/i_sw_red" type="array">
+      <obj_property name="ElementShortName">i_sw_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/i_sw_green" type="array">
+      <obj_property name="ElementShortName">i_sw_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/i_sw_blue" type="array">
+      <obj_property name="ElementShortName">i_sw_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/o_Hsync" type="logic">
+      <obj_property name="ElementShortName">o_Hsync</obj_property>
+      <obj_property name="ObjectShortName">o_Hsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/o_Vsync" type="logic">
+      <obj_property name="ElementShortName">o_Vsync</obj_property>
+      <obj_property name="ObjectShortName">o_Vsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/o_port_red" type="array">
+      <obj_property name="ElementShortName">o_port_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/o_port_green" type="array">
+      <obj_property name="ElementShortName">o_port_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/o_port_blue" type="array">
+      <obj_property name="ElementShortName">o_port_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_de" type="logic">
+      <obj_property name="ElementShortName">w_de</obj_property>
+      <obj_property name="ObjectShortName">w_de</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_Xpixel" type="array">
+      <obj_property name="ElementShortName">w_Xpixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">w_Xpixel[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_Ypixel" type="array">
+      <obj_property name="ElementShortName">w_Ypixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">w_Ypixel[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_manu_red" type="array">
+      <obj_property name="ElementShortName">w_manu_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">w_manu_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_manu_green" type="array">
+      <obj_property name="ElementShortName">w_manu_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">w_manu_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_manu_blue" type="array">
+      <obj_property name="ElementShortName">w_manu_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">w_manu_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_auto_red" type="array">
+      <obj_property name="ElementShortName">w_auto_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">w_auto_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_auto_green" type="array">
+      <obj_property name="ElementShortName">w_auto_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">w_auto_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_auto_blue" type="array">
+      <obj_property name="ElementShortName">w_auto_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">w_auto_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_Hsync" type="logic">
+      <obj_property name="ElementShortName">w_Hsync</obj_property>
+      <obj_property name="ObjectShortName">w_Hsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_Vsync" type="logic">
+      <obj_property name="ElementShortName">w_Vsync</obj_property>
+      <obj_property name="ObjectShortName">w_Vsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_rgb" type="array">
+      <obj_property name="ElementShortName">w_rgb[11:0]</obj_property>
+      <obj_property name="ObjectShortName">w_rgb[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/w_rgb_out" type="array">
+      <obj_property name="ElementShortName">w_rgb_out[11:0]</obj_property>
+      <obj_property name="ObjectShortName">w_rgb_out[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider23">
+      <obj_property name="label">U_VGA_DECODER</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/i_clk" type="logic">
+      <obj_property name="ElementShortName">i_clk</obj_property>
+      <obj_property name="ObjectShortName">i_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/i_rst" type="logic">
+      <obj_property name="ElementShortName">i_rst</obj_property>
+      <obj_property name="ObjectShortName">i_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/o_Hsync" type="logic">
+      <obj_property name="ElementShortName">o_Hsync</obj_property>
+      <obj_property name="ObjectShortName">o_Hsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/o_Vsync" type="logic">
+      <obj_property name="ElementShortName">o_Vsync</obj_property>
+      <obj_property name="ObjectShortName">o_Vsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/o_Xpixel" type="array">
+      <obj_property name="ElementShortName">o_Xpixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">o_Xpixel[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/o_Ypixel" type="array">
+      <obj_property name="ElementShortName">o_Ypixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">o_Ypixel[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/o_de" type="logic">
+      <obj_property name="ElementShortName">o_de</obj_property>
+      <obj_property name="ObjectShortName">o_de</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/w_pclk" type="logic">
+      <obj_property name="ElementShortName">w_pclk</obj_property>
+      <obj_property name="ObjectShortName">w_pclk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/w_Hcounter" type="array">
+      <obj_property name="ElementShortName">w_Hcounter[9:0]</obj_property>
+      <obj_property name="ObjectShortName">w_Hcounter[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_DECODER/w_Vcounter" type="array">
+      <obj_property name="ElementShortName">w_Vcounter[9:0]</obj_property>
+      <obj_property name="ObjectShortName">w_Vcounter[9:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider110">
+      <obj_property name="label">U_VGA_RGB_SW</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/i_sw_red" type="array">
+      <obj_property name="ElementShortName">i_sw_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/i_sw_green" type="array">
+      <obj_property name="ElementShortName">i_sw_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/i_sw_blue" type="array">
+      <obj_property name="ElementShortName">i_sw_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">i_sw_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/i_de" type="logic">
+      <obj_property name="ElementShortName">i_de</obj_property>
+      <obj_property name="ObjectShortName">i_de</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/i_Xpixel" type="array">
+      <obj_property name="ElementShortName">i_Xpixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">i_Xpixel[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/i_Ypixel" type="array">
+      <obj_property name="ElementShortName">i_Ypixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">i_Ypixel[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/o_port_red" type="array">
+      <obj_property name="ElementShortName">o_port_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/o_port_green" type="array">
+      <obj_property name="ElementShortName">o_port_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_VGA_RGB_SW/o_port_blue" type="array">
+      <obj_property name="ElementShortName">o_port_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider24">
+      <obj_property name="label">U_COLORBAR</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/i_Xpixel" type="array">
+      <obj_property name="ElementShortName">i_Xpixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">i_Xpixel[9:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/i_Ypixel" type="array">
+      <obj_property name="ElementShortName">i_Ypixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">i_Ypixel[9:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/i_de" type="logic">
+      <obj_property name="ElementShortName">i_de</obj_property>
+      <obj_property name="ObjectShortName">i_de</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/o_port_red" type="array">
+      <obj_property name="ElementShortName">o_port_red[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_red[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/o_port_green" type="array">
+      <obj_property name="ElementShortName">o_port_green[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_green[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/o_port_blue" type="array">
+      <obj_property name="ElementShortName">o_port_blue[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_port_blue[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/r_row" type="array">
+      <obj_property name="ElementShortName">r_row[1:0]</obj_property>
+      <obj_property name="ObjectShortName">r_row[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/r_col_7" type="array">
+      <obj_property name="ElementShortName">r_col_7[2:0]</obj_property>
+      <obj_property name="ObjectShortName">r_col_7[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/r_col_b" type="array">
+      <obj_property name="ElementShortName">r_col_b[2:0]</obj_property>
+      <obj_property name="ObjectShortName">r_col_b[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_COLORBAR/r_rgb" type="array">
+      <obj_property name="ElementShortName">r_rgb[11:0]</obj_property>
+      <obj_property name="ObjectShortName">r_rgb[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider216">
+      <obj_property name="label">U_PIPELINE</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/i_clk" type="logic">
+      <obj_property name="ElementShortName">i_clk</obj_property>
+      <obj_property name="ObjectShortName">i_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/i_rst" type="logic">
+      <obj_property name="ElementShortName">i_rst</obj_property>
+      <obj_property name="ObjectShortName">i_rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/i_Hsync" type="logic">
+      <obj_property name="ElementShortName">i_Hsync</obj_property>
+      <obj_property name="ObjectShortName">i_Hsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/i_Vsync" type="logic">
+      <obj_property name="ElementShortName">i_Vsync</obj_property>
+      <obj_property name="ObjectShortName">i_Vsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/i_rgb" type="array">
+      <obj_property name="ElementShortName">i_rgb[11:0]</obj_property>
+      <obj_property name="ObjectShortName">i_rgb[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/o_Hsync" type="logic">
+      <obj_property name="ElementShortName">o_Hsync</obj_property>
+      <obj_property name="ObjectShortName">o_Hsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/o_Vsync" type="logic">
+      <obj_property name="ElementShortName">o_Vsync</obj_property>
+      <obj_property name="ObjectShortName">o_Vsync</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/o_rgb" type="array">
+      <obj_property name="ElementShortName">o_rgb[11:0]</obj_property>
+      <obj_property name="ObjectShortName">o_rgb[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Hsync_1" type="logic">
+      <obj_property name="ElementShortName">r_Hsync_1</obj_property>
+      <obj_property name="ObjectShortName">r_Hsync_1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Vsync_1" type="logic">
+      <obj_property name="ElementShortName">r_Vsync_1</obj_property>
+      <obj_property name="ObjectShortName">r_Vsync_1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Hsync_2" type="logic">
+      <obj_property name="ElementShortName">r_Hsync_2</obj_property>
+      <obj_property name="ObjectShortName">r_Hsync_2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Vsync_2" type="logic">
+      <obj_property name="ElementShortName">r_Vsync_2</obj_property>
+      <obj_property name="ObjectShortName">r_Vsync_2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Hsync_3" type="logic">
+      <obj_property name="ElementShortName">r_Hsync_3</obj_property>
+      <obj_property name="ObjectShortName">r_Hsync_3</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Vsync_3" type="logic">
+      <obj_property name="ElementShortName">r_Vsync_3</obj_property>
+      <obj_property name="ObjectShortName">r_Vsync_3</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Hsync_4" type="logic">
+      <obj_property name="ElementShortName">r_Hsync_4</obj_property>
+      <obj_property name="ObjectShortName">r_Hsync_4</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_Vsync_4" type="logic">
+      <obj_property name="ElementShortName">r_Vsync_4</obj_property>
+      <obj_property name="ObjectShortName">r_Vsync_4</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_rgb_1" type="array">
+      <obj_property name="ElementShortName">r_rgb_1[11:0]</obj_property>
+      <obj_property name="ObjectShortName">r_rgb_1[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_rgb_2" type="array">
+      <obj_property name="ElementShortName">r_rgb_2[11:0]</obj_property>
+      <obj_property name="ObjectShortName">r_rgb_2[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_rgb_3" type="array">
+      <obj_property name="ElementShortName">r_rgb_3[11:0]</obj_property>
+      <obj_property name="ObjectShortName">r_rgb_3[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga_smpte/U_VGA_SMPTE_TOP/U_pipeline/r_rgb_4" type="array">
+      <obj_property name="ElementShortName">r_rgb_4[11:0]</obj_property>
+      <obj_property name="ObjectShortName">r_rgb_4[11:0]</obj_property>
+   </wvobject>
+</wave_config>
