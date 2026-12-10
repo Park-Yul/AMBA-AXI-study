@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
-// `define RTL_SCH
-// `define BRAM
+`define UPSCALE
+`define BRAM
 // imgLenna
 module imgLenna #(
     parameter COL = 800,
@@ -54,9 +54,20 @@ module rom_reader #(
     // external port
     output logic [             11:0] o_rgb
 );
+
+
+`ifdef UPSCALE
     // assign
-    assign o_addr = i_de ? (i_Xpixel - (i_Xpixel % 2)) + (320 * (i_Ypixel - (i_Ypixel % 2))) : 0;
+    assign o_addr = i_de ? (i_Xpixel / 2) + (320 * (i_Ypixel / 2)) : 0;
     assign o_rgb  = i_de ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 12'h0;
+
+`else
+    logic w_dispArea;
+    assign w_dispArea = i_de && (i_Xpixel < 320) && (i_Ypixel < 240);
+    // assign
+    assign o_addr = w_dispArea ? (i_Xpixel) + (320 * (i_Ypixel)) : 0;
+    assign o_rgb  = w_dispArea ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 12'h0;
+`endif
 
 endmodule
 
@@ -69,16 +80,17 @@ module imgROM (
     // memory
     logic [15:0] mem[0:320*240-1];
 
-    // save
-`ifndef RTL_SCH
+    // save imgae
     initial $readmemh("../mem/Lenna_downsized.mem", mem);
-`endif
 
-    // CL
-    assign o_data = mem[i_addr];
-
+`ifdef BRAM
     // SL
     always_ff @(posedge i_clk) begin
         o_data <= mem[i_addr];
     end
+`else
+    // CL
+    assign o_data = mem[i_addr];
+`endif
+
 endmodule

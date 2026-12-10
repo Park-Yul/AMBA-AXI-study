@@ -39,6 +39,8 @@ module vga_decoder #(
 
     // counter_decoder instantiation
     counter_decoder U_COUNTER_DECODER (
+        .i_clk     (i_clk),
+        .i_rst     (i_rst),
         .i_Hcounter(w_Hcounter),  // 10bit
         .i_Vcounter(w_Vcounter),  // 10bit
         .o_Hsync   (o_Hsync),
@@ -63,6 +65,10 @@ module counter_decoder #(
     parameter ROW_SYNC_PULSE = 2,
     parameter ROW_BACK_PORCH = 33
 ) (
+    // clock, reset
+    input  logic                       i_clk,
+    input  logic                       i_rst,
+    // counter
     input  logic [$clog2(COL) - 1 : 0] i_Hcounter,  // 10bit
     input  logic [$clog2(ROW) - 1 : 0] i_Vcounter,  // 10bit
     // external port
@@ -73,13 +79,32 @@ module counter_decoder #(
     output logic [$clog2(COL) - 1 : 0] o_Xpixel,    // 10bit
     output logic [$clog2(ROW) - 1 : 0] o_Ypixel     // 10bit
 );
+    // logic(for 1 cycle delay)
+    logic w_Hsync, w_Vsync;
+    logic r_Hsync, r_Vsync;
+
+    // SL(sync 1 cycle delay)
+    always_ff @(posedge i_clk or posedge i_rst) begin
+        if (i_rst) begin
+            r_Hsync <= 1'b1;
+            r_Vsync <= 1'b1;
+        end else begin
+            r_Hsync <= w_Hsync;
+            r_Vsync <= w_Vsync;
+        end
+    end
+
 
     // CL(assign)
     assign o_Xpixel = i_Hcounter;
     assign o_Ypixel = i_Vcounter;
 
-    assign o_Hsync = !((i_Hcounter >= (COL_VISIBLE_AREA + COL_FRONT_PORCH)) && (i_Hcounter < (COL_VISIBLE_AREA + COL_FRONT_PORCH + COL_SYNC_PULSE)));
-    assign o_Vsync = !((i_Vcounter >= (ROW_VISIBLE_AREA + ROW_FRONT_PORCH)) && (i_Vcounter < (ROW_VISIBLE_AREA + ROW_FRONT_PORCH + ROW_SYNC_PULSE)));
+    assign w_Hsync = !((i_Hcounter >= (COL_VISIBLE_AREA + COL_FRONT_PORCH)) && (i_Hcounter < (COL_VISIBLE_AREA + COL_FRONT_PORCH + COL_SYNC_PULSE)));
+    assign w_Vsync = !((i_Vcounter >= (ROW_VISIBLE_AREA + ROW_FRONT_PORCH)) && (i_Vcounter < (ROW_VISIBLE_AREA + ROW_FRONT_PORCH + ROW_SYNC_PULSE)));
+
+    assign o_Hsync = r_Hsync;
+    assign o_Vsync = r_Vsync;
+
 
     assign o_de = (i_Hcounter < COL_VISIBLE_AREA) && (i_Vcounter < ROW_VISIBLE_AREA);
 endmodule

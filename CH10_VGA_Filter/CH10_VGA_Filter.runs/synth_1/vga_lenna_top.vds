@@ -1,0 +1,325 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Thu Dec 10 14:40:31 2026
+# Process ID: 14720
+# Current directory: D:/github/AMBA-AXI-study/CH10_VGA_Filter/CH10_VGA_Filter.runs/synth_1
+# Command line: vivado.exe -log vga_lenna_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source vga_lenna_top.tcl
+# Log file: D:/github/AMBA-AXI-study/CH10_VGA_Filter/CH10_VGA_Filter.runs/synth_1/vga_lenna_top.vds
+# Journal file: D:/github/AMBA-AXI-study/CH10_VGA_Filter/CH10_VGA_Filter.runs/synth_1\vivado.jou
+#-----------------------------------------------------------
+source vga_lenna_top.tcl -notrace
+Command: synth_design -top vga_lenna_top -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 2596
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1106.258 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'vga_lenna_top' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_top.sv:4]
+	Parameter COL bound to: 800 - type: integer 
+	Parameter ROW bound to: 525 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'vga_filter_binary' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_binary.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'vga_filter_binary' (1#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_binary.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'vga_filter_gray' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_gray.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'vga_filter_gray' (2#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_gray.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'vga_filter_pipeline' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Pipeline.sv:4]
+INFO: [Synth 8-6155] done synthesizing module 'vga_filter_pipeline' (3#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Pipeline.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'vga_filter_img' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv:5]
+	Parameter COL bound to: 800 - type: integer 
+	Parameter ROW bound to: 525 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'rom_reader' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv:43]
+	Parameter COL bound to: 800 - type: integer 
+	Parameter ROW bound to: 525 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'rom_reader' (4#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv:43]
+INFO: [Synth 8-6157] synthesizing module 'imgROM' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv:75]
+INFO: [Synth 8-3876] $readmem data file '../mem/Lenna_downsized.mem' is read successfully [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv:84]
+INFO: [Synth 8-6155] done synthesizing module 'imgROM' (5#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv:75]
+INFO: [Synth 8-6155] done synthesizing module 'vga_filter_img' (6#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_img.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'vga_filter_decoder' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:5]
+	Parameter COL bound to: 800 - type: integer 
+	Parameter ROW bound to: 525 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pclk_gen' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:162]
+INFO: [Synth 8-6155] done synthesizing module 'pclk_gen' (7#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:162]
+INFO: [Synth 8-6157] synthesizing module 'pixel_counter' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:115]
+	Parameter COL bound to: 800 - type: integer 
+	Parameter ROW bound to: 525 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pixel_counter' (8#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:115]
+INFO: [Synth 8-6157] synthesizing module 'counter_decoder' [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:57]
+	Parameter COL bound to: 800 - type: integer 
+	Parameter COL_VISIBLE_AREA bound to: 640 - type: integer 
+	Parameter COL_FRONT_PORCH bound to: 16 - type: integer 
+	Parameter COL_SYNC_PULSE bound to: 96 - type: integer 
+	Parameter COL_BACK_PORCH bound to: 48 - type: integer 
+	Parameter ROW bound to: 525 - type: integer 
+	Parameter ROW_VISIBLE_AREA bound to: 480 - type: integer 
+	Parameter ROW_FRONT_PORCH bound to: 10 - type: integer 
+	Parameter ROW_SYNC_PULSE bound to: 2 - type: integer 
+	Parameter ROW_BACK_PORCH bound to: 33 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'counter_decoder' (9#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:57]
+INFO: [Synth 8-6155] done synthesizing module 'vga_filter_decoder' (10#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_Decoder.sv:5]
+INFO: [Synth 8-6155] done synthesizing module 'vga_lenna_top' (11#1) [D:/github/AMBA-AXI-study/CH10_VGA_Filter/rtl/VGA_Filter_top.sv:4]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1115.703 ; gain = 9.445
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1115.703 ; gain = 9.445
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1115.703 ; gain = 9.445
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1115.703 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [D:/github/AMBA-AXI-study/CH10_VGA_Filter/VGA_Filter.xdc]
+Finished Parsing XDC File [D:/github/AMBA-AXI-study/CH10_VGA_Filter/VGA_Filter.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [D:/github/AMBA-AXI-study/CH10_VGA_Filter/VGA_Filter.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/vga_lenna_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/vga_lenna_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1213.422 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1213.422 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1213.422 ; gain = 107.164
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1213.422 ; gain = 107.164
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1213.422 ; gain = 107.164
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1213.422 ; gain = 107.164
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   10 Bit       Adders := 2     
+	   2 Input    2 Bit       Adders := 1     
++---XORs : 
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	               16 Bit    Registers := 1     
+	               12 Bit    Registers := 4     
+	               10 Bit    Registers := 2     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 11    
++---ROMs : 
+	                    ROMs := 1     
++---Muxes : 
+	   2 Input   17 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 3     
+	   2 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1213.422 ; gain = 107.164
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping	Report
++------------+------------+---------------+----------------+
+|Module Name | RTL Object | Depth x Width | Implemented As | 
++------------+------------+---------------+----------------+
+|imgROM      | o_data_reg | 131072x16     | Block RAM      | 
++------------+------------+---------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1270.234 ; gain = 163.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1281.434 ; gain = 175.176
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_8 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_9 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_10 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_12 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_13 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_14 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_15 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_1__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_2__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_3__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_4__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_7__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_8__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_9__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_10__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_12__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_13__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_14__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U_VGA_FILTER_IMG/U_IMGROM/o_data_reg_1_15__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1291.523 ; gain = 185.266
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.262 ; gain = 191.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.262 ; gain = 191.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.262 ; gain = 191.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.262 ; gain = 191.004
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.270 ; gain = 191.012
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.270 ; gain = 191.012
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++--------------+---------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name   | RTL Name                        | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++--------------+---------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|vga_lenna_top | U_VGA_FILTER_BINARY/o_Hsync_reg | 5      | 1     | YES          | NO                 | YES               | 1      | 0       | 
+|vga_lenna_top | U_VGA_FILTER_BINARY/o_Vsync_reg | 5      | 1     | YES          | NO                 | YES               | 1      | 0       | 
++--------------+---------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |BUFG     |     1|
+|2     |CARRY4   |    20|
+|3     |LUT1     |     9|
+|4     |LUT2     |    85|
+|5     |LUT3     |    23|
+|6     |LUT4     |    16|
+|7     |LUT5     |    20|
+|8     |LUT6     |    23|
+|9     |RAMB36E1 |    36|
+|45    |SRL16E   |     2|
+|46    |FDCE     |    71|
+|47    |FDPE     |     6|
+|48    |FDRE     |     4|
+|49    |IBUF     |     9|
+|50    |OBUF     |    14|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.270 ; gain = 191.012
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:21 . Memory (MB): peak = 1297.270 ; gain = 93.293
+Synthesis Optimization Complete : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1297.270 ; gain = 191.012
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1309.312 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 56 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1309.312 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Common 17-83] Releasing license: Synthesis
+62 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 1309.312 ; gain = 203.055
+INFO: [Common 17-1381] The checkpoint 'D:/github/AMBA-AXI-study/CH10_VGA_Filter/CH10_VGA_Filter.runs/synth_1/vga_lenna_top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file vga_lenna_top_utilization_synth.rpt -pb vga_lenna_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 10 14:41:04 2026...
